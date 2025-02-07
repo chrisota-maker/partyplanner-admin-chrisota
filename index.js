@@ -37,7 +37,11 @@ async function getArtist(id) {
 
 /** Artist name that shows more details about the artist when clicked */
 function ArtistListItem(artist) {
-  // TODO
+  const $li = document.createElement("li");
+  $li.innerHTML = `
+    <a href="#selected">${artist.name}</a>
+  `;
+  return $li;
 }
 
 /** A list of names of all artists */
