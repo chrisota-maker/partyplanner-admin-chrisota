@@ -30,7 +30,14 @@ async function getArtists() {
 
 /** Updates state with a single artist from the API */
 async function getArtist(id) {
-  // TODO
+  try {
+    const response = await fetch(API + "/" + id);
+    const result = await response.json();
+    selectedArtist = result.data;
+    render();
+  } catch (e) {
+    console.error(e);
+  }
 }
 
 // === Components ===
