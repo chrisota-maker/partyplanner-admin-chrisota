@@ -46,7 +46,13 @@ function ArtistListItem(artist) {
 
 /** A list of names of all artists */
 function ArtistList() {
-  // TODO
+  const $ul = document.createElement("ul");
+  $ul.classList.add("lineup");
+
+  const $artists = artists.map(ArtistListItem);
+  $ul.replaceChildren(...$artists);
+
+  return $ul;
 }
 
 /** Detailed information about the selected artist */
