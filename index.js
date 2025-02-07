@@ -48,6 +48,7 @@ function ArtistListItem(artist) {
   $li.innerHTML = `
     <a href="#selected">${artist.name}</a>
   `;
+  $li.addEventListener("click", () => getArtist(artist.id));
   return $li;
 }
 
