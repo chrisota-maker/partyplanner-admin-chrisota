@@ -71,7 +71,16 @@ function ArtistDetails() {
     return $p;
   }
 
-  // TODO
+  const $artist = document.createElement("section");
+  $artist.classList.add("artist");
+  $artist.innerHTML = `
+    <h3>${selectedArtist.name} #${selectedArtist.id}</h3>
+    <figure>
+      <img alt=${selectedArtist.name} src=${selectedArtist.imageUrl} />
+    </figure>
+    <p>${selectedArtist.description}</p>
+  `;
+  return $artist;
 }
 
 // === Render ===
