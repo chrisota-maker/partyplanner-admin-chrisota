@@ -22,6 +22,7 @@ section {
   list-style: none;
   display: grid;
   gap: 1ch;
+  padding: 0.5rem;
 }
 
 .lineup a {
@@ -46,6 +47,7 @@ section {
 
 img {
   max-width: 100%;
+  max-height: 50vh;
   object-fit: contain;
 }
 
@@ -53,4 +55,14 @@ img {
   main {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+form {
+  display: grid;
+  gap: 1ch;
+  padding: 1rem;
+}
+
+label {
+  display: grid;
 }

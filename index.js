@@ -40,6 +40,22 @@ async function getArtist(id) {
   }
 }
 
+/**
+ * Invites a new artist via the API
+ * @param {Artist} artist - The artist to invite
+ */
+async function addArtist(artist) {
+  // TODO
+}
+
+/**
+ * Deletes the artist with the given ID via the API
+ * @param {string | number} id
+ */
+async function removeArtist(id) {
+  // TODO
+}
+
 // === Components ===
 
 /** Artist name that shows more details about the artist when clicked */
@@ -79,19 +95,48 @@ function ArtistDetails() {
       <img alt=${selectedArtist.name} src=${selectedArtist.imageUrl} />
     </figure>
     <p>${selectedArtist.description}</p>
+    <button>Remove artist</button>
   `;
+
+  // TODO: add event listener to remove artist
+
   return $artist;
+}
+
+function NewArtistForm() {
+  const $form = document.createElement("form");
+  $form.innerHTML = `
+    <label>
+      Name
+      <input name="name" required />
+    </label>
+    <label>
+      Description
+      <input name="description" required />
+    </label>
+    <label>
+      Profile Picture
+      <input name="imageUrl" required />
+    </label>
+    <button>Invite artist</button>
+  `;
+
+  // TODO: add event listener to invite artist
+
+  return $form;
 }
 
 // === Render ===
 function render() {
   const $app = document.querySelector("#app");
   $app.innerHTML = `
-    <h1>Fullstack Gala</h1>
+    <h1>Fullstack Gala Admin</h1>
     <main>
       <section>
         <h2>Lineup</h2>
         <ArtistList></ArtistList>
+        <h3>Invite a new artist</h3>
+        <NewArtistForm></NewArtistForm>
       </section>
       <section id="selected">
         <h2>Artist Details</h2>
@@ -100,6 +145,7 @@ function render() {
     </main>
   `;
   $app.querySelector("ArtistList").replaceWith(ArtistList());
+  $app.querySelector("NewArtistForm").replaceWith(NewArtistForm());
   $app.querySelector("ArtistDetails").replaceWith(ArtistDetails());
 }
 

@@ -1,8 +1,8 @@
-# Fullstack Gala
+# Fullstack Gala Admin
 
-![Example screenshot with a lineup of artist names and more information about a selected artist](example.png)
+![Example screenshot with a lineup of artist names and more information about a selected artist. The user can invite a new artist via a form, or remove the selected artist.](example.png)
 
-The [Fullstack Convention Center](https://fsa-crud-2aa9294fe819.herokuapp.com/api/) often invites a variety of artists to perform. The main gallery showcases a permanent collection, and several rotating exhibits can be found throughout the building. The Fullstack Gala is coming up, so you'll be building a web application that displays information about the associated artists.
+The [Fullstack Convention Center](https://fsa-crud-2aa9294fe819.herokuapp.com/api/) often invites a variety of artists to perform. Previously, you built a public platform where all visitors can view information about the associated artists. Now, you'll build the admin interface to allow administrators to invite or remove artists.
 
 ## Instructions
 
@@ -12,33 +12,26 @@ The [Fullstack Convention Center](https://fsa-crud-2aa9294fe819.herokuapp.com/ap
 
 > [!WARNING]
 >
-> Make sure you've changed the `COHORT` code in `index.js` before doing the rest of the activity!
-> See more details about API usage at the [Fullstack Convention Center API docs](https://fsa-crud-2aa9294fe819.herokuapp.com/api/).
+> Set the `COHORT` code in `index.js` to your cohort + your name (e.g. `2506-JOHN`).
+> You don't want your classmates to delete your data while you're working, and vice versa!
 
-## Render all the artists
+## Invite a new artist
 
-1. Complete `getArtists` to fetch all the artists from the API. It should update `artists` in state, then rerender the page.
-2. Complete the `ArtistListItem` component. It should return an element with this structure:
-   ```html
-   <li><a href="#selected">{artist name}</a></li>
-   ```
-3. Complete the `ArtistsList` component. It should return a `<ul class="lineup">` with each artist in state as an `ArtistListItem`.
+1. Complete `addArtist` to make a `POST` request to the API with the given artist information. If successful, it should query the API again for all artists.
+2. Add an event listener to `NewArtistForm` so that when it is submitted, `addArtist` is called with the information that the user typed into the form.
 
-Once you see the names of all the artists from the API, designate a new person to be the Driver and continue to the next section.
+You should now be able to add a new artist via the form. The page should also automatically refresh to show the newly invited artist. Designate a new person to be the Driver before continuing to the next section.
 
-## Select an artist to see more
+## Remove the selected artist
 
-4. Complete `getArtist` to fetch the requested artist from the API with the given ID. It should update `selectedArtist` in state, then rerender the page.
-5. Add an event listener to `ArtistListItem` so that when it is clicked, it will call `getArtist` with the corresponding id.
-6. Complete the `ArtistDetails` component so that when there is a selected artist in state, it will return an element with this structure:
-   ```html
-   <section class="artist">
-     <h3>{artist name} #{artist id}</h3>
-     <figure>
-       <img alt="{artist name}" src="{artist imageUrl}" />
-     </figure>
-     <p>{artist description}</p>
-   </section>
-   ```
+3. Complete `removeArtist` to make a `DELETE` request to the API with the given artist ID. If successful, it should clear `selectedArtist` and query the API again for all artists.
+4. Add an event listener to the button in `ArtistDetails` so that when it is clicked, `removeArtist` is called with the ID of the selected artist.
 
-Congrats! You should now be able to click on the name of an artist in the line up to see more information about that artist.
+> [!WARNING]
+>
+> When you test your code, try not to delete the pre-existing data. You won't be able to get the data back until the next database reset!
+> To be safe, delete only the artists that you created yourself.
+
+Users will now be able to remove the selected artist by clicking the button. The page should automatically update to reflect these changes.
+
+The Fullstack Convention Center administrators will be super pleased with your work!
