@@ -18,7 +18,14 @@ let selectedArtist;
 
 /** Updates state with all artists from the API */
 async function getArtists() {
-  // TODO
+  try {
+    const response = await fetch(API);
+    const result = await response.json();
+    artists = result.data;
+    render();
+  } catch (e) {
+    console.error(e);
+  }
 }
 
 /** Updates state with a single artist from the API */
