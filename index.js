@@ -8,7 +8,7 @@
 
 // === Constants ===
 const BASE = "https://fsa-crud-2aa9294fe819.herokuapp.com/api";
-const COHORT = "/"; // Make sure to change this!
+const COHORT = "/2606-FTB-CT-WEB-PT"; // Make sure to change this!
 const RESOURCE = "/artists";
 const API = BASE + COHORT + RESOURCE;
 
@@ -45,7 +45,16 @@ async function getArtist(id) {
  * @param {Artist} artist - The artist to invite
  */
 async function addArtist(artist) {
-  // TODO
+  try {
+    const rest = await fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(artist),});
+    const json = await rest.json();
+    console.log ("out data", json.data);
+    if(rest.status === 201){
+      getArtists();
+    }
+  } catch (err) {
+    console.error(err);
+  }
 }
 
 /**
@@ -53,7 +62,16 @@ async function addArtist(artist) {
  * @param {string | number} id
  */
 async function removeArtist(id) {
-  // TODO
+  try{
+    const res = await fetch(`${API}/${id}`, {method:"DELETE"});
+    if (res.status ===204) {
+      selectedArtist = null;
+      getArtists();
+    }
+
+  }catch (err){ 
+    console.error(err);
+  }
 }
 
 // === Components ===
@@ -98,7 +116,10 @@ function ArtistDetails() {
     <button>Remove artist</button>
   `;
 
-  // TODO: add event listener to remove artist
+$artist.querySelector("button").addEventListener("click",function(){
+  alert("Test");
+  removeArtist(selectedArtist.id);
+});
 
   return $artist;
 }
@@ -121,7 +142,14 @@ function NewArtistForm() {
     <button>Invite artist</button>
   `;
 
-  // TODO: add event listener to invite artist
+ $form.addEventListener("submit",function(e){
+  e.preventDefault();
+  const data = new FormData($form);
+  const name = data.get("name");
+  const imageUrl = data.get("imageUrl");
+  const description = data.get("description");
+  addArtist({ name, imageUrl, description });
+ });
 
   return $form;
 }
